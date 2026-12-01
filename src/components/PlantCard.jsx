@@ -1,15 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
 
-export default function PlantCard({ plant, onToggleSoldOut }) {
+export default function PlantCard({ plant }) {
+  const [inStock, setInStock] = useState(true);
+
   return (
-    <div className="plant-card">
+    <div className="plant-card" data-testid="plant-item">
       <img src={plant.image} alt={plant.name} />
-      <h3>{plant.name}</h3>
-      <p>${plant.price}</p>
+      <h4>{plant.name}</h4>
+      <p>Price: {plant.price}</p>
       {/* STEP 13: conditional rendering for sold out */}
-      <button onClick={() => onToggleSoldOut(plant.id)}>
-        {plant.soldOut ? "Sold Out" : "In Stock"}
-      </button>
+      {inStock ? (
+        <button className="primary" onClick={() => setInStock(false)}>
+          In Stock
+        </button>
+      ) : (
+        <button>Out of Stock</button>
+      )}
     </div>
   );
 }

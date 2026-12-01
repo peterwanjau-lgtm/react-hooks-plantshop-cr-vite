@@ -5,7 +5,7 @@ export default function Search({ search, setSearch }) {
     <input
       className="search"
       type="text"
-      placeholder="Search plants..."
+      placeholder="Type a name to search..."
       value={search}
       onChange={(e) => setSearch(e.target.value)} // STEP 15
     />

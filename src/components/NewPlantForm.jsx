@@ -15,7 +15,7 @@ export default function NewPlantForm({ onAddPlant }) {
     const newPlant = {
       name,
       image,
-      price: parseFloat(price),
+      price,
     };
 
     // STEP 9: POST to backend
@@ -50,6 +50,7 @@ export default function NewPlantForm({ onAddPlant }) {
       />
       <input
         type="number"
+        step="0.01"
         placeholder="Price"
         value={price}
         onChange={(e) => setPrice(e.target.value)}
